@@ -3,7 +3,7 @@ import {createRoot} from 'react-dom/client';
 import {createClient} from '@supabase/supabase-js';
 import {Capacitor} from '@capacitor/core';
 import {LocalNotifications} from '@capacitor/local-notifications';
-import {Users,Clock3,UserPlus,Search,Check,X,LogOut,RefreshCw,MessageCircle,ArrowLeft,Send,Menu,MoreVertical,UserCircle,Settings,MessageSquarePlus} from 'lucide-react';
+import {Users,Clock3,UserPlus,Search,Check,X,LogOut,RefreshCw,MessageCircle,ArrowLeft,Send,Menu,MoreVertical,UserCircle,Settings,MessageSquarePlus,Bell,Vibrate,Volume2} from 'lucide-react';
 import './style.css';
 const supabase=createClient('https://gttpibyjxjnapbypiztn.supabase.co','sb_publishable__tTK1UBaGO8Lz1AL9X9v2g_XgDyPnvD');
 const initials=n=>String(n||'BB').trim().slice(0,2).toUpperCase();
@@ -86,7 +86,7 @@ function App(){
     const permission=await LocalNotifications.checkPermissions();
     if(permission.display!=='granted')return;
     const channelId=await getNotificationChannel(prefs);
-    await LocalNotifications.schedule({notifications:[{id:Math.max(1,Date.now()%2147483646),title,body,channelId,foreground:true,schedule:{at:new Date(Date.now()+150)},extra:{senderId:row.sender_id}}]});
+    await LocalNotifications.schedule({notifications:[{id:Math.max(1,Date.now()%2147483646),title,body,channelId,foreground:true,schedule:{at:new Date(Date.now()+150)},isExactNotification:false,extra:{senderId:row.sender_id}}]});
    }catch(e){console.warn('BBM local notification:',e)}
    return;
   }
