@@ -154,3 +154,15 @@
  .newchat-screen .listheading{color:#e6edf3!important}
  .newchat-screen .listheading span{color:#a6b5c0!important}
 }
+
+/* Hard override for Android/browser forced dark mode: keep drawer surfaces unified */
+.side-drawer,.side-drawer *{color-scheme:dark!important}
+.side-drawer{background:#151a20!important;color:#e5edf3!important}
+.side-drawer .drawer-cover{background:#0b3760!important;color:#f2f7fb!important}
+.side-drawer .drawer-menu,.side-drawer .drawer-menu>button,.side-drawer .drawer-menu>button:visited{background:#151a20!important;color:#dce5ec!important}
+.side-drawer .drawer-menu>button svg{color:#91a9bb!important}
+.side-drawer .drawer-menu>button:active{background:#26323d!important}
+.side-drawer .drawer-divider{background:#35414b!important}
+.side-drawer .drawer-menu>button.drawer-logout,.side-drawer .drawer-menu>button.drawer-logout svg{background:#151a20!important;color:#ef8997!important}
+.side-drawer .drawer-cover small{color:#c7d9e7!important}
+.side-drawer .drawer-avatar{background:#16212b!important;color:#69d1f1!important}
