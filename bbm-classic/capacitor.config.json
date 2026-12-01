@@ -1,0 +1,6 @@
+{
+  "appId": "com.elsadaii.bbmclassic",
+  "appName": "BBM Classic",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
