@@ -402,3 +402,25 @@
 .theme-dark .notify-switch.is-on{background:#1388a8}
 .theme-dark .notify-sound-controls select{background:#222b34;border-color:#3c4853;color:#e6edf3}
 .theme-dark .notify-preview{background:#203945;border-color:#30566a;color:#8cdbf1}
+
+ 
+/* Fix forced Android dark mode leaking through the light-theme app shell */
+.theme-light.shell:not(.chatmode){
+ background:#fff!important;
+ color:#263b49!important;
+ color-scheme:light!important;
+}
+.theme-light.shell:not(.chatmode)>main{
+ background:#fff!important;
+ color:#263b49!important;
+ color-scheme:light!important;
+}
+.theme-light.shell:not(.chatmode) .chatlist-screen,
+.theme-light.shell:not(.chatmode) .newchat-screen{
+ background:#fff!important;
+ color:#263b49!important;
+}
+.theme-light.shell:not(.chatmode) .chat-row{
+ background:#fff!important;
+ color:#263b49!important;
+}
