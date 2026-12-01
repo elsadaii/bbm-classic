@@ -71,3 +71,7 @@
 /* Inline unread indicator immediately before preview message text */
 .contactbutton.personrow .chat-preview{display:flex;align-items:center;gap:6px}
 .inline-unread-dot{width:8px;height:8px;min-width:8px;flex:0 0 8px;margin:0;box-shadow:none;align-self:center}
+
+/* Reliable unread marker placed before preview text via pseudo-element */
+.contactbutton.personrow .chat-preview{display:block!important}
+.contactbutton.personrow .chat-preview.unread-preview::before{content:'';display:inline-block;width:8px;height:8px;min-width:8px;border-radius:50%;background:#f4c542;margin-right:6px;vertical-align:middle;box-shadow:none}
