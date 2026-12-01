@@ -435,3 +435,5 @@
 .about-info div{display:flex;justify-content:space-between;gap:12px;padding:14px;border-bottom:1px solid var(--border,#ddd)}.about-info div:last-child{border-bottom:0}
 .about-info span{color:var(--muted,#8495a0)}.about-info b{text-align:right}
 .about-description{line-height:1.6;color:var(--muted,#8495a0);padding:8px 4px}.about-panel>small{display:block;margin-top:24px;color:var(--muted,#8495a0)}
+
+.about-update-hint{margin:14px 0;padding:12px;border-radius:12px;background:#eaf5fa;color:#176b88;font-size:13px;line-height:1.5;font-weight:600}.theme-dark .about-update-hint{background:#203945;color:#8cdbf1}
