@@ -119,6 +119,7 @@ useEffect(()=>{if(!chatFriend||!session)return;let active=true;const fid=chatFri
    if(response.status===404)throw new Error('Informasi pembaruan belum tersedia. Coba lagi setelah rilis APK diterbitkan.');
    if(!response.ok)throw new Error('Gagal memeriksa pembaruan. Coba beberapa saat lagi.');
    const release=await response.json();
+   if(!String(release.body||'').includes('BBM-UPDATE-READY: stable-signing-v1'))throw new Error('Pembaruan otomatis belum siap. Kunci tanda tangan APK perlu diatur pada GitHub Actions terlebih dahulu.');
    const latest=String(release.tag_name||'').replace(/^v/i,'');
    const current=APP_VERSION;
    const a=current.split('.').map(Number),b=latest.split('.').map(Number);
