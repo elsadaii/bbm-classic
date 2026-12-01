@@ -222,3 +222,22 @@
 .chat-row{border-bottom:0!important;box-shadow:none!important}
 .chat-list{border:0!important}
 .chatlist-screen{border:0!important}
+
+/* Apply selected theme to the complete private chat view */
+.theme-dark.shell.chatmode .chatpanel{background:#11161b!important;color:#e6edf3!important}
+.theme-dark.shell.chatmode .chathead{background:#171b20!important;color:#e6edf3!important;border-bottom-color:#303943!important}
+.theme-dark.shell.chatmode .chathead small{color:#62c18a!important}
+.theme-dark.shell.chatmode .backchat{background:#263440!important;color:#8dd5f2!important}
+.theme-dark.shell.chatmode .chatmessages{background:#11161b!important}
+.theme-dark.shell.chatmode .bubble.mine{background:#075477!important;color:#f0f7fb!important}
+.theme-dark.shell.chatmode .bubble.theirs{background:#27323b!important;color:#e6edf3!important}
+.theme-dark.shell.chatmode .chatcomposer{background:#171b20!important;border-top-color:#303943!important}
+.theme-dark.shell.chatmode .chatcomposer input{background:#222b34!important;border-color:#3c4853!important;color:#e6edf3!important}
+.theme-dark.shell.chatmode .chatcomposer input::placeholder{color:#93a5b2!important}
+.theme-dark.shell.chatmode .chatcomposer button{background:#087da1!important;color:white!important}
+.theme-dark.shell.chatmode .chatpanel .empty{color:#e6edf3!important}
+.theme-dark.shell.chatmode .muted{color:#a5b5c0!important}
+.theme-light.shell.chatmode .chatpanel{background:#fff!important;color:#243746!important}
+.theme-light.shell.chatmode .chathead{background:#f7fbfe!important;color:#243746!important}
+.theme-light.shell.chatmode .chatmessages{background:#fff!important}
+.theme-light.shell.chatmode .chatcomposer{background:#fff!important}
