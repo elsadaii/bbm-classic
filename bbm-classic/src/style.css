@@ -131,3 +131,26 @@
 .newchat-screen .listheading{padding:20px 16px 10px;margin:0}
 .newchat-screen .chat-row{min-height:70px}
 .contact-presence{flex:0 0 auto;font-size:12px;color:#27965c}
+
+/* Unified dark-mode palette: prevent the side drawer and its rows from appearing patchy */
+@media(prefers-color-scheme:dark){
+ .side-drawer{background:#171b20!important;color:#e8edf2!important}
+ .drawer-cover{background:linear-gradient(135deg,#073b66,#09294c)!important;color:#f4f8fc!important}
+ .drawer-menu{background:#171b20!important}
+ .drawer-menu>button{background:#171b20!important;color:#dce5ec!important}
+ .drawer-menu>button svg{color:#91a9bb!important}
+ .drawer-menu>button:active{background:#26323d!important}
+ .drawer-divider{background:#39444e!important}
+ .drawer-menu>button.drawer-logout,.drawer-menu>button.drawer-logout svg{color:#f08b98!important}
+ .drawer-scrim{background:#000b!important}
+ .shell:not(.chatmode),.shell:not(.chatmode)>main,.chatlist-screen,.newchat-screen{background:#11161b!important;color:#e6edf3!important}
+ .chat-row{background:#11161b!important;color:#e6edf3!important;border-bottom-color:#303943!important}
+ .chat-row:active{background:#202a33!important}
+ .chat-row-top b{color:#e5edf4!important}
+ .chat-row .chat-preview{color:#a8bac7!important}
+ .chat-row .chat-preview.unread-preview{color:#e7f0f7!important}
+ .settings-card{background:#171b20!important;border-color:#39444e!important;color:#e5edf4!important}
+ .settings-user small{color:#a6b5c0!important}
+ .newchat-screen .listheading{color:#e6edf3!important}
+ .newchat-screen .listheading span{color:#a6b5c0!important}
+}
