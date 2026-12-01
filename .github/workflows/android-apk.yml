@@ -237,6 +237,41 @@ jobs:
           print("Android version:", version, "versionCode:", version_code)
           PY
 
+      - name: Configure stable APK signing
+        id: signing
+        working-directory: bbm-classic/android/app
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "Stable signing is not configured; release publication will be skipped."
+            exit 0
+          fi
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > bbm-release.keystore
+          cat >> build.gradle <<'GRADLE'
+
+          android {
+              signingConfigs {
+                  bbmRelease {
+                      storeFile file("bbm-release.keystore")
+                      storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                      keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                      keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+                  }
+              }
+              buildTypes {
+                  debug {
+                      signingConfig signingConfigs.bbmRelease
+                  }
+              }
+          }
+          GRADLE
+          echo "configured=true" >> "$GITHUB_OUTPUT"
+
       - name: Build debug APK
         working-directory: bbm-classic/android
         run: |
@@ -260,12 +295,14 @@ jobs:
           retention-days: 14
 
       - name: Publish update release
+        if: steps.signing.outputs.configured == 'true'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.app_version.outputs.version }}
           name: BBM Classic ${{ steps.app_version.outputs.version }}
-          body: "Pembaruan BBM Classic. Unduh APK untuk memperbarui aplikasi."
+          body: "BBM-UPDATE-READY: stable-signing-v1\nPembaruan BBM Classic. Unduh APK untuk memperbarui aplikasi."
           files: bbm-classic/BBM-Classic-v*.apk
+          overwrite_files: true
           fail_on_unmatched_files: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
