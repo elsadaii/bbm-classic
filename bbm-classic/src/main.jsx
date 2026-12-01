@@ -12,6 +12,7 @@ function App(){
  const [mode,setMode]=useState('login'),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[name,setName]=useState('');
  const [editDisplayName,setEditDisplayName]=useState(''),[editStatusText,setEditStatusText]=useState(''),[savingProfile,setSavingProfile]=useState(false);
  const [msg,setMsg]=useState(''),[busy,setBusy]=useState(false),[tab,setTab]=useState('chats'),[pin,setPin]=useState('');
+ useEffect(()=>{if(!msg)return;const timer=setTimeout(()=>setMsg(''),4000);return()=>clearTimeout(timer)},[msg]);
  const [menuOpen,setMenuOpen]=useState(false),[searchOpen,setSearchOpen]=useState(false),[chatSearch,setChatSearch]=useState('');
  const [theme,setTheme]=useState(()=>localStorage.getItem('bbm-theme')||'light');
  useEffect(()=>{localStorage.setItem('bbm-theme',theme)},[theme]);
