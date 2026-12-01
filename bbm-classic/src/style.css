@@ -338,3 +338,31 @@
 .theme-dark .own-update,.theme-dark .updates-list .update-card{background:#171d23;border-color:#34424c;box-shadow:none}
 .theme-dark .own-update .update-content b small,.theme-dark .updates-subtitle span{background:#253b46;color:#71c9e3}
 .theme-dark .updates-screen .empty{background:#171d23;border-color:#34424c}
+
+/* Harmonize contacts / add-friend UI in dark mode: no bright cards or mixed text colors */
+.theme-dark main section:has(.searchbox){color:#e2eaf1}
+.theme-dark main section:has(.searchbox) .heading{color:#d6e5ef}
+.theme-dark main section:has(.searchbox) .heading h2{color:#e8f0f5}
+.theme-dark main section:has(.searchbox) .heading p{color:#a1b2bf}
+.theme-dark main section:has(.searchbox) .searchbox{background:transparent!important;border:0!important;border-radius:0!important;padding:10px 0 14px!important;box-shadow:none!important}
+.theme-dark main section:has(.searchbox) .searchbox label{color:#c3d0da!important}
+.theme-dark main section:has(.searchbox) .searchrow input{background:#202a33!important;border:1px solid #3b4853!important;color:#edf4f8!important;box-shadow:none!important}
+.theme-dark main section:has(.searchbox) .searchrow input::placeholder{color:#8fa2b0!important}
+.theme-dark main section:has(.searchbox) .searchrow .primary{background:#087da1!important;color:#fff!important}
+.theme-dark main section:has(.searchbox) .result{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#e4edf3!important;padding:12px 0!important}
+.theme-dark main section:has(.searchbox) .result .person b{color:#e5edf3!important}
+.theme-dark main section:has(.searchbox) .result .person small{color:#a8bac7!important}
+.theme-dark main section:has(.searchbox) .result .add{background:#233d4b!important;color:#73c9e4!important}
+.theme-dark main section:has(.searchbox) .listheading{border-top:1px solid #303b44;padding-top:18px;margin-top:10px}
+.theme-dark main section:has(.searchbox) .listheading h3{color:#e6edf3!important}
+.theme-dark main section:has(.searchbox) .listheading span{color:#a5b6c2!important}
+.theme-dark main section:has(.searchbox) .people{gap:0}
+.theme-dark main section:has(.searchbox) .contactbutton.personrow{background:transparent!important;border:0!important;border-bottom:1px solid #303b44!important;border-radius:0!important;box-shadow:none!important;padding:13px 2px!important;color:#e5edf3!important}
+.theme-dark main section:has(.searchbox) .contactbutton.personrow:active{background:#202a33!important}
+.theme-dark main section:has(.searchbox) .contactbutton .person b{color:#e5edf3!important}
+.theme-dark main section:has(.searchbox) .contactbutton .chat-preview{color:#a8bac7!important}
+.theme-dark main section:has(.searchbox) .contactbutton .chat-preview.unread-preview{color:#e5edf3!important}
+.theme-dark main section:has(.searchbox) .contactbutton .listtime{color:#91a4b1!important}
+.theme-dark main section:has(.searchbox) .empty-result{color:#f0c79c!important;background:transparent!important}
+.theme-dark main section:has(.searchbox) .empty{background:transparent!important;color:#a8bac7!important;border:0!important}
+.theme-dark main section:has(.searchbox) .empty b{color:#dce7ef!important}
