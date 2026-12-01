@@ -21,12 +21,28 @@ jobs:
         with:
           node-version: 20
 
-      - run: npm install
-      - run: npm run build
+      - name: Find project
+        id: locate
+        run: |
+          PKG=$(find . -name package.json -not -path './node_modules/*' | head -n 1)
+          if [ -z "$PKG" ]; then
+            echo "package.json not found"
+            exit 1
+          fi
+          DIR=$(dirname "$PKG")
+          echo "dir=$DIR" >> "$GITHUB_OUTPUT"
+
+      - name: Build
+        id: build
+        run: |
+          cd "${{ steps.locate.outputs.dir }}"
+          npm install
+          npm run build
+          echo "dist_path=$(pwd)/dist" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: ${{ steps.build.outputs.dist_path }}
 
   deploy:
     needs: build
