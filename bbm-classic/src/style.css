@@ -303,3 +303,11 @@
 .theme-dark .update-content b,.theme-dark .updates-subtitle h3{color:#e5edf3}
 .theme-dark .update-content p{color:#b1c0ca}
 .theme-dark .own-update{border-color:#39444e}
+
+/* Keep toolbar and 4 tabs stationary; only main content scrolls */
+.shell:not(.chatmode){height:100dvh;min-height:100dvh;overflow:hidden}
+.shell:not(.chatmode)>header.classic-toolbar{flex:0 0 58px;position:relative;top:auto}
+.shell:not(.chatmode)>.classic-tabs{position:relative;top:auto;flex:0 0 56px;z-index:9}
+.shell:not(.chatmode)>main{flex:1 1 auto;min-height:0;height:auto;overflow-y:auto;overscroll-behavior:contain}
+.chatlist-screen,.newchat-screen,.updates-screen,.groups-screen,.profilepanel,.settingspanel{min-height:0}
+.chatlist-screen{padding-bottom:86px}
