@@ -280,7 +280,12 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          for attempt in 1 2 3 4; do
+            echo "Gradle build attempt $attempt/4"
+            if ./gradlew assembleDebug --no-daemon; then exit 0; fi
+            if [ "$attempt" -lt 4 ]; then sleep $((attempt * 30)); fi
+          done
+          exit 1
 
       - name: Prepare versioned APK
         id: app_version
