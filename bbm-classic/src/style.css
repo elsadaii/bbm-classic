@@ -427,3 +427,11 @@
 
 /* Pull to refresh feedback for Updates */
 .pull-refresh-indicator{display:flex;align-items:center;justify-content:center;overflow:hidden;transition:height .12s ease;color:var(--theme-muted,#778892);font-size:13px;text-align:center;touch-action:pan-y}
+
+.about-panel{max-width:520px;margin:0 auto;padding:28px 20px;text-align:center}
+.about-logo{width:82px;height:82px;border-radius:24px;background:#1688c9;color:#fff;font-size:38px;font-weight:900;display:grid;place-items:center;margin:12px auto 16px;box-shadow:0 8px 22px rgba(0,0,0,.13)}
+.about-panel h2{margin:6px 0;font-size:24px}.about-tagline{margin:0;color:var(--muted,#8495a0)}
+.about-info{margin:26px 0;border:1px solid var(--border,#ddd);border-radius:14px;text-align:left;overflow:hidden}
+.about-info div{display:flex;justify-content:space-between;gap:12px;padding:14px;border-bottom:1px solid var(--border,#ddd)}.about-info div:last-child{border-bottom:0}
+.about-info span{color:var(--muted,#8495a0)}.about-info b{text-align:right}
+.about-description{line-height:1.6;color:var(--muted,#8495a0);padding:8px 4px}.about-panel>small{display:block;margin-top:24px;color:var(--muted,#8495a0)}
