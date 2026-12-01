@@ -1,107 +1,31 @@
-
-import React,{useEffect,useState} from 'react';
+import React,{useEffect,useMemo,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {createClient} from '@supabase/supabase-js';
+import {Users,Clock3,UserPlus,Search,Check,X,LogOut,RefreshCw,MessageCircle} from 'lucide-react';
 import './style.css';
-
-const supabase=createClient(
-'https://gttpibyjxjnapbypiztn.supabase.co',
-'sb_publishable__tTK1UBaGO8Lz1AL9X9v2g_XgDyPnvD'
-);
-
+const supabase=createClient('https://gttpibyjxjnapbypiztn.supabase.co','sb_publishable__tTK1UBaGO8Lz1AL9X9v2g_XgDyPnvD');
+const initials=n=>String(n||'BB').trim().slice(0,2).toUpperCase();
+const cleanPin=v=>v.toUpperCase().replace(/[^A-F0-9]/g,'').slice(0,8);
+const err=e=>e?.message||String(e||'Terjadi kesalahan');
 function App(){
- const [session,setSession]=useState(null);
- const [profile,setProfile]=useState(null);
- const [mode,setMode]=useState('login');
- const [email,setEmail]=useState('');
- const [password,setPassword]=useState('');
- const [name,setName]=useState('');
- const [msg,setMsg]=useState('');
- const [busy,setBusy]=useState(false);
-
- useEffect(()=>{
-  supabase.auth.getSession().then(({data})=>setSession(data.session));
-  const {data:{subscription}}=supabase.auth.onAuthStateChange((_,s)=>setSession(s));
-  return ()=>subscription.unsubscribe();
- },[]);
-
- useEffect(()=>{
-  if(session) loadProfile();
- },[session]);
-
- async function loadProfile(){
-  const {data,error}=await supabase.from('profiles')
-   .select('*').eq('id',session.user.id).single();
-  if(data)setProfile(data);
-  if(error)setMsg(error.message);
- }
-
- async function submit(){
-  setBusy(true);setMsg('');
-  try{
-   if(!email.trim()||!password)throw Error('Email dan password wajib diisi.');
-   if(password.length<6)throw Error('Password minimal 6 karakter.');
-   if(mode==='signup'){
-    const {data,error}=await supabase.auth.signUp({
-     email:email.trim(),password,
-     options:{data:{display_name:name.trim()||'BBM User'}}
-    });
-    if(error)throw error;
-    setMsg(data.session?'Akun berhasil dibuat!':'Registrasi berhasil. Periksa email verifikasi.');
-   }else{
-    const {error}=await supabase.auth.signInWithPassword({email:email.trim(),password});
-    if(error)throw error;
-   }
-  }catch(e){setMsg(e.message)}
-  setBusy(false);
- }
-
- async function logout(){
-  await supabase.auth.signOut();
-  setProfile(null);setMsg('');
- }
-
- const box={maxWidth:420,margin:'auto',padding:24};
- const input={width:'100%',padding:14,margin:'8px 0',border:'1px solid #ddd',borderRadius:10,fontSize:16,boxSizing:'border-box'};
- const btn={width:'100%',padding:14,background:'#1687d9',color:'white',border:0,borderRadius:10,fontSize:16,fontWeight:'bold',marginTop:12};
-
- if(!session)return <div style={{minHeight:'100vh',background:'#eaf3f9',paddingTop:60}}>
-  <div style={{...box,background:'white',borderRadius:20,boxShadow:'0 8px 30px #0001'}}>
-   <div style={{textAlign:'center'}}>
-    <div style={{background:'#1687d9',color:'white',width:65,height:65,borderRadius:18,margin:'auto',display:'grid',placeItems:'center',fontSize:25,fontWeight:900}}>BB</div>
-    <h1 style={{color:'#1687d9'}}>BBM Classic</h1>
-    <p>Classic Messenger</p>
-   </div>
-   <div style={{display:'flex',gap:8}}>
-    <button style={{...btn,background:mode==='login'?'#1687d9':'#aaa'}} onClick={()=>setMode('login')}>Login</button>
-    <button style={{...btn,background:mode==='signup'?'#1687d9':'#aaa'}} onClick={()=>setMode('signup')}>Daftar</button>
-   </div>
-   {mode==='signup'&&<input style={input} placeholder="Nama tampilan" value={name} onChange={e=>setName(e.target.value)}/>}
-   <input style={input} type="email" placeholder="Email" value={email} onChange={e=>setEmail(e.target.value)}/>
-   <input style={input} type="password" placeholder="Password" value={password} onChange={e=>setPassword(e.target.value)} onKeyDown={e=>e.key==='Enter'&&submit()}/>
-   <button style={btn} disabled={busy} onClick={submit}>{busy?'Memproses...':mode==='login'?'Login':'Buat akun'}</button>
-   {msg&&<p style={{padding:12,background:'#f1f5f9',borderRadius:10,overflowWrap:'anywhere'}}>{msg}</p>}
-   <p style={{textAlign:'center',fontSize:12,color:'#777'}}>BBM Classic</p>
-  </div>
- </div>;
-
- return <div style={{minHeight:'100vh',background:'#eaf3f9',paddingTop:40}}>
-  <div style={{...box,background:'white',borderRadius:20}}>
-   <div style={{textAlign:'center'}}>
-    <div style={{background:'#1687d9',color:'white',width:65,height:65,borderRadius:18,margin:'auto',display:'grid',placeItems:'center',fontSize:25,fontWeight:900}}>BB</div>
-    <h1 style={{color:'#1687d9'}}>BBM Classic</h1>
-   </div>
-   <h2 style={{textAlign:'center'}}>{profile?.display_name||'Pengguna BBM'}</h2>
-   <p style={{textAlign:'center'}}>{session.user.email}</p>
-   <div style={{background:'#eaf3f9',padding:20,borderRadius:14,textAlign:'center',margin:'24px 0'}}>
-    <small>PIN BBM ANDA</small>
-    <h1 style={{letterSpacing:4,color:'#1687d9'}}>{profile?.bbm_pin||'...'}</h1>
-   </div>
-   <p>Status: {profile?.status_text||'Hey there! I am using BBM Classic.'}</p>
-   <button style={btn} onClick={logout}>Logout</button>
-   {msg&&<p>{msg}</p>}
-  </div>
- </div>;
+ const [session,setSession]=useState(null),[profile,setProfile]=useState(null),[loading,setLoading]=useState(true);
+ const [mode,setMode]=useState('login'),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[name,setName]=useState('');
+ const [msg,setMsg]=useState(''),[busy,setBusy]=useState(false),[tab,setTab]=useState('contacts'),[pin,setPin]=useState('');
+ const [result,setResult]=useState(null),[relations,setRelations]=useState([]),[refreshing,setRefreshing]=useState(false),[working,setWorking]=useState('');
+ useEffect(()=>{let alive=true;supabase.auth.getSession().then(({data,error})=>{if(alive){if(error)setMsg(err(error));setSession(data.session);setLoading(false)}});const {data:{subscription}}=supabase.auth.onAuthStateChange((_,s)=>{setSession(s);setLoading(false)});return()=>{alive=false;subscription.unsubscribe()}},[]);
+ useEffect(()=>{if(session)load();else{setProfile(null);setRelations([])}},[session]);
+ async function load(){if(!session?.user?.id)return;setRefreshing(true);const [p,r]=await Promise.all([supabase.from('profiles').select('*').eq('id',session.user.id).single(),supabase.rpc('bbm_get_friend_data')]);if(p.error)setMsg('Profil: '+err(p.error));else setProfile(p.data);if(r.error)setMsg('Kontak: '+err(r.error));else setRelations(r.data||[]);setRefreshing(false)}
+ async function auth(e){e.preventDefault();setBusy(true);setMsg('');try{if(!email.trim()||!password)throw Error('Email dan password wajib diisi.');if(password.length<6)throw Error('Password minimal 6 karakter.');if(mode==='signup'){const {data,error}=await supabase.auth.signUp({email:email.trim(),password,options:{data:{display_name:name.trim()||'BBM User'}}});if(error)throw error;setMsg(data.session?'Akun berhasil dibuat.':'Pendaftaran berhasil. Periksa email verifikasi.')}else{const {error}=await supabase.auth.signInWithPassword({email:email.trim(),password});if(error)throw error}}catch(e){setMsg(err(e))}finally{setBusy(false)}}
+ async function logout(){setBusy(true);const {error}=await supabase.auth.signOut();if(error)setMsg(err(error));setBusy(false)}
+ async function searchPin(e){e.preventDefault();setMsg('');setResult(null);const v=cleanPin(pin);if(v.length!==8){setMsg('PIN harus terdiri dari 8 karakter.');return}setWorking('search');try{const {data,error}=await supabase.rpc('bbm_find_user_by_pin',{p_pin:v});if(error)throw error;const match=Array.isArray(data)?data[0]:data;setResult(match||{notFound:true})}catch(e){setMsg(err(e))}finally{setWorking('')}}
+ async function add(){if(!result?.user_pin)return;setWorking('add');setMsg('');try{const {data,error}=await supabase.rpc('bbm_send_friend_request',{p_pin:result.user_pin});if(error)throw error;const msgs={sent:'Permintaan pertemanan dikirim.',already_sent:'Permintaan sudah terkirim dan menunggu jawaban.',already_friends:'Kalian sudah berteman.',accepted:'Permintaan sebelumnya otomatis diterima.'};setMsg(msgs[data]||'Permintaan diproses.');setResult(null);setPin('');await load()}catch(e){setMsg(err(e))}finally{setWorking('')}}
+ async function respond(id,accept){setWorking(id);setMsg('');try{const {error}=await supabase.rpc('bbm_respond_friend_request',{p_request_id:id,p_accept:accept});if(error)throw error;setMsg(accept?'Permintaan diterima.':'Permintaan ditolak.');await load()}catch(e){setMsg(err(e))}finally{setWorking('')}}
+ const friends=useMemo(()=>relations.filter(x=>x.direction==='friend'),[relations]),incoming=useMemo(()=>relations.filter(x=>x.direction==='incoming'),[relations]),outgoing=useMemo(()=>relations.filter(x=>x.direction==='outgoing'),[relations]);
+ if(loading)return <div className="loading"><b>BB</b><p>Memuat BBM Classic…</p></div>;
+ if(!session)return <div className="auth-page"><form className="auth-card" onSubmit={auth}><div className="logo">BB</div><h1>BBM Classic</h1><p>Classic Messenger</p><div className="switch"><button type="button" className={mode==='login'?'selected':''} onClick={()=>{setMode('login');setMsg('')}}>Login</button><button type="button" className={mode==='signup'?'selected':''} onClick={()=>{setMode('signup');setMsg('')}}>Daftar</button></div>{mode==='signup'&&<input placeholder="Nama tampilan" value={name} onChange={e=>setName(e.target.value)}/>}<input type="email" placeholder="Email" autoComplete="email" required value={email} onChange={e=>setEmail(e.target.value)}/><input type="password" placeholder="Password (min. 6 karakter)" autoComplete={mode==='login'?'current-password':'new-password'} required value={password} onChange={e=>setPassword(e.target.value)}/><button className="primary" disabled={busy}>{busy?'Memproses…':mode==='login'?'Login':'Buat akun'}</button>{msg&&<div className="notice">{msg}</div>}<small>BBM Classic</small></form></div>;
+ return <div className="shell"><header><div className="headerrow"><div className="brand"><div className="brandlogo">BB</div><div><strong>BBM Classic</strong><small>Classic Messenger</small></div></div><button className="logout" onClick={logout}><LogOut size={18}/></button></div><div className="myrow"><div className="avatar me">{initials(profile?.display_name)}</div><div className="mytext"><b>{profile?.display_name||'Pengguna BBM'}</b><small>{profile?.status_text||'Hey there! I am using BBM Classic.'}</small></div><span className="online">Online</span></div></header><nav><button className={tab==='contacts'?'active':''} onClick={()=>setTab('contacts')}><Users/><span>Kontak</span></button><button className={tab==='requests'?'active':''} onClick={()=>setTab('requests')}><Clock3/><span>Permintaan</span>{incoming.length>0&&<em>{incoming.length}</em>}</button><button className={tab==='profile'?'active':''} onClick={()=>setTab('profile')}><MessageCircle/><span>Profil</span></button></nav><main>{msg&&<div className="notice global"><span>{msg}</span><button onClick={()=>setMsg('')}><X size={16}/></button></div>}
+ {tab==='contacts'&&<section><div className="heading"><div><h2>Tambah teman</h2><p>Cari pengguna menggunakan PIN BBM.</p></div><UserPlus/></div><form className="searchbox" onSubmit={searchPin}><label>PIN BBM teman</label><div className="searchrow"><input placeholder="8 karakter PIN" maxLength={8} value={pin} onChange={e=>{setPin(cleanPin(e.target.value));setResult(null)}}/><button className="primary" disabled={working==='search'}>{working==='search'?<RefreshCw className="spin"/>:<Search/>} Cari</button></div></form>{result?.notFound&&<div className="result empty-result">PIN tidak ditemukan. Periksa kembali PIN.</div>}{result?.user_pin&&<div className="result"><div className="avatar">{initials(result.display_name)}</div><div className="person"><b>{result.display_name||'Pengguna BBM'}</b><small>PIN: {result.user_pin}</small><small>{result.status_text||'Hey there! I am using BBM Classic.'}</small></div><button className="add" onClick={add} disabled={working==='add'}><UserPlus size={16}/>{working==='add'?'Mengirim…':'Tambah'}</button></div>}<div className="listheading"><h3>Kontak saya</h3><span>{friends.length} teman</span></div>{refreshing&&<p className="muted">Memuat…</p>}{!refreshing&&friends.length===0&&<div className="empty"><Users/><b>Belum ada teman</b><p>Masukkan PIN BBM teman untuk terhubung.</p></div>}<div className="people">{friends.map(x=><div className="result personrow" key={x.request_id}><div className="avatar">{initials(x.other_display_name)}</div><div className="person"><b>{x.other_display_name||'Pengguna BBM'}</b><small>PIN: {x.other_pin}</small><small>{x.other_status_text||'Hey there! I am using BBM Classic.'}</small></div><span className="friend"><Check size={14}/>Teman</span></div>)}</div></section>}
+ {tab==='requests'&&<section><div className="heading"><div><h2>Permintaan</h2><p>Kelola permintaan pertemanan.</p></div><Clock3/></div><div className="listheading"><h3>Masuk</h3><span>{incoming.length}</span></div>{incoming.length===0&&<div className="empty"><Clock3/><b>Tidak ada permintaan masuk</b><p>Permintaan baru akan muncul di sini.</p></div>}<div className="people">{incoming.map(x=><div className="result personrow" key={x.request_id}><div className="avatar">{initials(x.other_display_name)}</div><div className="person"><b>{x.other_display_name||'Pengguna BBM'}</b><small>PIN: {x.other_pin}</small></div><div className="actions"><button className="accept" onClick={()=>respond(x.request_id,true)} disabled={working===x.request_id}><Check/></button><button className="reject" onClick={()=>respond(x.request_id,false)} disabled={working===x.request_id}><X/></button></div></div>)}</div><div className="listheading"><h3>Terkirim</h3><span>{outgoing.length}</span></div>{outgoing.length===0&&<p className="muted">Belum ada permintaan menunggu.</p>}<div className="people">{outgoing.map(x=><div className="result personrow" key={x.request_id}><div className="avatar">{initials(x.other_display_name)}</div><div className="person"><b>{x.other_display_name||'Pengguna BBM'}</b><small>PIN: {x.other_pin}</small></div><span className="pending">Menunggu</span></div>)}</div></section>}
+ {tab==='profile'&&<section className="profilepanel"><div className="largeavatar">{initials(profile?.display_name)}</div><h2>{profile?.display_name||'Pengguna BBM'}</h2><p>{session.user.email}</p><div className="pincard"><small>PIN BBM ANDA</small><strong>{profile?.bbm_pin||'Memuat…'}</strong><span>Bagikan PIN ini agar teman menemukan Anda.</span></div><div className="status"><span>Status</span><b>{profile?.status_text||'Hey there! I am using BBM Classic.'}</b></div><button className="logoutwide" onClick={logout}><LogOut/>Keluar</button></section>}</main><footer>BBM Classic • {friends.length} kontak</footer></div>;
 }
-
 createRoot(document.getElementById('root')).render(<App/>);
