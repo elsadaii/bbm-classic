@@ -306,3 +306,5 @@ jobs:
           fail_on_unmatched_files: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+# Trigger build to verify stable signing secrets configuration.
