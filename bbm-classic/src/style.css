@@ -366,3 +366,6 @@
 .theme-dark main section:has(.searchbox) .empty-result{color:#f0c79c!important;background:transparent!important}
 .theme-dark main section:has(.searchbox) .empty{background:transparent!important;color:#a8bac7!important;border:0!important}
 .theme-dark main section:has(.searchbox) .empty b{color:#dce7ef!important}
+
+/* Compact PIN search form */
+.searchbox{padding:10px 12px;border-radius:12px}.searchbox label{font-size:12px;margin-bottom:5px}.searchbox .searchrow{gap:6px}.searchbox .searchrow input{height:40px;padding:8px 10px;border-radius:9px;font-size:14px;letter-spacing:.5px}.searchbox .searchrow button.primary{height:40px;padding:0 12px;border-radius:9px;gap:5px;font-size:13px;flex:0 0 auto}.searchbox .searchrow button.primary svg{width:16px;height:16px}
