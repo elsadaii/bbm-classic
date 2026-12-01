@@ -231,8 +231,8 @@ jobs:
           version = __import__("json").loads(Path("package.json").read_text())["version"]
           major, minor, patch = [int(x) for x in version.split(".")]
           version_code = major * 1000000 + minor * 1000 + patch
-          g = re.sub(r"versionCode\\s+\\d+", "versionCode " + str(version_code), g, count=1)
-          g = re.sub(r'versionName\\s+"[^"]+"', 'versionName "' + version + '"', g, count=1)
+          g = re.sub(r"versionCode\s+\d+", "versionCode " + str(version_code), g, count=1)
+          g = re.sub(r'versionName\s+"[^"]+"', 'versionName "' + version + '"', g, count=1)
           gradle.write_text(g)
           print("Android version:", version, "versionCode:", version_code)
           PY
