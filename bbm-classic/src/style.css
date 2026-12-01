@@ -446,3 +446,23 @@
 
 /* Editable profile name, photo upload and compact checkmark save */
 .profile-edit-intro{align-items:center}.profile-photo-wrap{position:relative;overflow:visible}.profile-photo-wrap>img{width:100%;height:100%;object-fit:cover;border-radius:50%}.profile-camera{position:absolute;bottom:0;right:0;width:30px;height:30px;border-radius:50%;background:#168ca8;color:#fff;display:grid;place-items:center;border:2px solid #fff;cursor:pointer}.profile-camera input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.profile-name-edit{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:7px;align-items:center}.profile-name-edit input{min-width:0;border:0;border-bottom:2px solid #168ca8;background:transparent;color:inherit;font-size:20px;font-weight:700;padding:5px 2px;outline:none}.profile-name-edit p{grid-column:1/-1;margin:0;color:#82939d;font-size:13px}.profile-name-save{width:40px;height:40px;border:0;border-radius:50%;background:#168ca8;color:white;display:grid;place-items:center}.profile-check-save{width:46px;height:46px;min-height:46px;align-self:center;border-radius:50%;padding:0;display:grid;place-items:center}.theme-dark .profile-camera{border-color:#171d23}.theme-dark .profile-name-edit input{color:#e5edf3}
+
+
+/* Profile photo crop editor */
+.avatar-crop-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(7,18,26,.72);display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
+.avatar-crop-dialog{width:min(100%,390px);max-height:calc(100dvh - 36px);overflow:auto;background:#fff;color:#263b49;border-radius:20px;padding:20px 18px 18px;box-sizing:border-box;box-shadow:0 18px 60px rgba(0,0,0,.28);display:flex;flex-direction:column;align-items:center;gap:15px}
+.avatar-crop-heading{width:100%;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.avatar-crop-heading h3{font-size:18px;margin:0 0 4px}.avatar-crop-heading p{font-size:12px;color:#81929d;margin:0}
+.avatar-crop-heading>button{width:36px;height:36px;flex:0 0 36px;border:0;border-radius:50%;background:#edf3f6;color:#526875;display:grid;place-items:center}
+.avatar-crop-stage{position:relative;width:min(78vw,300px);height:min(78vw,300px);flex:0 0 auto;border-radius:50%;overflow:hidden;background:#17232b;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.avatar-crop-stage:active{cursor:grabbing}.avatar-crop-stage img{position:absolute;left:50%;top:50%;max-width:none;max-height:none;object-fit:fill;pointer-events:none;user-select:none;-webkit-user-drag:none;transform-origin:center center}
+.avatar-crop-guide{position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.9);pointer-events:none}
+.avatar-crop-zoom{width:100%;display:flex;align-items:center;gap:12px;color:#607582;font-weight:700}
+.avatar-crop-zoom input{flex:1;min-width:0;accent-color:#168ca8}
+.avatar-crop-hint{font-size:12px;color:#81929d;margin:-6px 0 0;text-align:center}
+.avatar-crop-actions{width:100%;display:flex;gap:10px}
+.avatar-crop-actions button{flex:1;min-height:44px;border:0;border-radius:11px;font:inherit;font-size:14px;font-weight:700}
+.avatar-crop-cancel{background:#edf2f5;color:#526875}.avatar-crop-use{background:#168ca8;color:#fff}.avatar-crop-use:disabled{opacity:.6}
+.avatar-crop-actions button:disabled,.avatar-crop-heading>button:disabled{opacity:.55}
+.theme-dark .avatar-crop-dialog{background:#171d23;color:#e6edf3}.theme-dark .avatar-crop-heading p,.theme-dark .avatar-crop-hint{color:#a1b2bf}.theme-dark .avatar-crop-heading>button,.theme-dark .avatar-crop-cancel{background:#29343d;color:#d7e3ea}
+@media(max-height:620px){.avatar-crop-dialog{gap:10px;padding:14px}.avatar-crop-stage{width:min(58vw,230px);height:min(58vw,230px)}}
