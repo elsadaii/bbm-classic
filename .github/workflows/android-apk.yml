@@ -9,7 +9,7 @@ on:
       - '.github/workflows/android-apk.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-android:
@@ -71,16 +71,201 @@ jobs:
         working-directory: bbm-classic
         run: npx cap sync android
 
+      - name: Add native APK updater
+        working-directory: bbm-classic
+        run: |
+          PACKAGE_PATH="android/app/src/main/java/com/elsadaii/bbmclassic"
+          mkdir -p "$PACKAGE_PATH" android/app/src/main/res/xml
+          cat > "$PACKAGE_PATH/MainActivity.java" <<'JAVA'
+          package com.elsadaii.bbmclassic;
+          import android.os.Bundle;
+          import com.getcapacitor.BridgeActivity;
+          public class MainActivity extends BridgeActivity {
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+                  registerPlugin(AppUpdaterPlugin.class);
+              }
+          }
+          JAVA
+          cat > "$PACKAGE_PATH/AppUpdaterPlugin.java" <<'JAVA'
+          package com.elsadaii.bbmclassic;
+
+          import android.app.DownloadManager;
+          import android.content.BroadcastReceiver;
+          import android.content.Context;
+          import android.content.Intent;
+          import android.content.IntentFilter;
+          import android.database.Cursor;
+          import android.net.Uri;
+          import android.os.Build;
+          import android.os.Environment;
+          import android.provider.Settings;
+          import androidx.core.content.FileProvider;
+          import com.getcapacitor.JSObject;
+          import com.getcapacitor.Plugin;
+          import com.getcapacitor.PluginCall;
+          import com.getcapacitor.PluginMethod;
+          import com.getcapacitor.annotation.CapacitorPlugin;
+          import java.io.File;
+
+          @CapacitorPlugin(name = "AppUpdater")
+          public class AppUpdaterPlugin extends Plugin {
+              private static final String APK_NAME = "bbm-classic-update.apk";
+              private static final String APK_MIME = "application/vnd.android.package-archive";
+
+              @PluginMethod
+              public void downloadAndInstall(PluginCall call) {
+                  String url = call.getString("url", "");
+                  if (!url.startsWith("https://github.com/elsadaii/bbm-classic/releases/download/")) {
+                      call.reject("Sumber pembaruan tidak dikenal.");
+                      return;
+                  }
+                  Context context = getContext();
+                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+                      !context.getPackageManager().canRequestPackageInstalls()) {
+                      Intent settings = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                          Uri.parse("package:" + context.getPackageName()));
+                      getActivity().startActivity(settings);
+                      JSObject result = new JSObject();
+                      result.put("status", "permission_required");
+                      call.resolve(result);
+                      return;
+                  }
+
+                  DownloadManager manager = (DownloadManager) context.getSystemService(Context.DOWNLOAD_SERVICE);
+                  if (manager == null) {
+                      call.reject("Layanan unduhan Android tidak tersedia.");
+                      return;
+                  }
+                  File folder = context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+                  if (folder == null) {
+                      call.reject("Penyimpanan unduhan tidak tersedia.");
+                      return;
+                  }
+                  File oldFile = new File(folder, APK_NAME);
+                  if (oldFile.exists()) oldFile.delete();
+
+                  DownloadManager.Request request = new DownloadManager.Request(Uri.parse(url));
+                  request.setTitle("BBM Classic");
+                  request.setDescription("Mengunduh pembaruan aplikasi…");
+                  request.setMimeType(APK_MIME);
+                  request.setAllowedOverMetered(true);
+                  request.setAllowedOverRoaming(false);
+                  request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+                  request.setDestinationInExternalFilesDir(context, Environment.DIRECTORY_DOWNLOADS, APK_NAME);
+
+                  final long[] downloadId = new long[] {-1L};
+                  BroadcastReceiver receiver = new BroadcastReceiver() {
+                      @Override
+                      public void onReceive(Context receiverContext, Intent intent) {
+                          if (intent == null || downloadId[0] < 0 ||
+                              intent.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1L) != downloadId[0]) return;
+                          try { receiverContext.unregisterReceiver(this); } catch (Exception ignored) {}
+                          DownloadManager.Query query = new DownloadManager.Query().setFilterById(downloadId[0]);
+                          Cursor cursor = manager.query(query);
+                          boolean success = false;
+                          if (cursor != null) {
+                              try {
+                                  if (cursor.moveToFirst()) {
+                                      int column = cursor.getColumnIndex(DownloadManager.COLUMN_STATUS);
+                                      success = column >= 0 && cursor.getInt(column) == DownloadManager.STATUS_SUCCESSFUL;
+                                  }
+                              } finally { cursor.close(); }
+                          }
+                          if (!success || !oldFile.exists()) return;
+                          try {
+                              Uri apkUri = FileProvider.getUriForFile(receiverContext,
+                                  receiverContext.getPackageName() + ".fileprovider", oldFile);
+                              Intent install = new Intent(Intent.ACTION_VIEW);
+                              install.setDataAndType(apkUri, APK_MIME);
+                              install.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                              receiverContext.startActivity(install);
+                          } catch (Exception ignored) {}
+                      }
+                  };
+                  IntentFilter filter = new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE);
+                  if (Build.VERSION.SDK_INT >= 33) {
+                      context.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED);
+                  } else {
+                      context.registerReceiver(receiver, filter);
+                  }
+                  downloadId[0] = manager.enqueue(request);
+                  JSObject result = new JSObject();
+                  result.put("status", "downloading");
+                  call.resolve(result);
+              }
+          }
+          JAVA
+          cat > android/app/src/main/res/xml/bbm_file_paths.xml <<'XML'
+          <?xml version="1.0" encoding="utf-8"?>
+          <paths xmlns:android="http://schemas.android.com/apk/res/android">
+              <external-files-path name="bbm_updates" path="." />
+          </paths>
+          XML
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          content = manifest.read_text()
+          permission = '<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />'
+          if permission not in content:
+              content = content.replace("<application", permission + "\n    <application", 1)
+          provider = """<provider
+                      android:name="androidx.core.content.FileProvider"
+                      android:authorities="${applicationId}.fileprovider"
+                      android:exported="false"
+                      android:grantUriPermissions="true">
+                      <meta-data
+                          android:name="android.support.FILE_PROVIDER_PATHS"
+                          android:resource="@xml/bbm_file_paths" />
+                  </provider>"""
+          if "androidx.core.content.FileProvider" not in content:
+              content = content.replace("</application>", provider + "\n    </application>", 1)
+          manifest.write_text(content)
+          gradle = Path("android/app/build.gradle")
+          g = gradle.read_text()
+          if "androidx.core:core:" not in g:
+              g = g.replace("dependencies {", 'dependencies {\n    implementation "androidx.core:core:1.15.0"', 1)
+          gradle.write_text(g)
+          version = __import__("json").loads(Path("package.json").read_text())["version"]
+          major, minor, patch = [int(x) for x in version.split(".")]
+          version_code = major * 1000000 + minor * 1000 + patch
+          g = re.sub(r"versionCode\\s+\\d+", "versionCode " + str(version_code), g, count=1)
+          g = re.sub(r'versionName\\s+"[^"]+"', 'versionName "' + version + '"', g, count=1)
+          gradle.write_text(g)
+          print("Android version:", version, "versionCode:", version_code)
+          PY
+
       - name: Build debug APK
         working-directory: bbm-classic/android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
 
+      - name: Prepare versioned APK
+        id: app_version
+        working-directory: bbm-classic
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "BBM-Classic-v${VERSION}.apk"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: BBM-Classic-debug-APK
-          path: bbm-classic/android/app/build/outputs/apk/debug/app-debug.apk
+          path: bbm-classic/BBM-Classic-v*.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish update release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.app_version.outputs.version }}
+          name: BBM Classic ${{ steps.app_version.outputs.version }}
+          body: "Pembaruan BBM Classic. Unduh APK untuk memperbarui aplikasi."
+          files: bbm-classic/BBM-Classic-v*.apk
+          fail_on_unmatched_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
