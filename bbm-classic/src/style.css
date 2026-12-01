@@ -31,3 +31,9 @@
 .shell.chatmode .chatpanel{height:100%;min-height:0;max-height:none;flex:1;overflow:hidden}
 .shell.chatmode .chatmessages{min-height:0;flex:1;max-height:none;overflow-y:auto}
 .shell.chatmode .chatcomposer{width:100%;box-sizing:border-box}
+
+/* Prevent document scrolling when auto-following messages */
+.shell.chatmode{position:fixed;inset:0;width:100%;height:100%;min-height:0;margin:0;overflow:hidden}
+.shell.chatmode main{height:100%;min-height:0;overflow:hidden;flex:1}
+.shell.chatmode .chatpanel{height:100%;min-height:0;max-height:100%;overflow:hidden}
+.shell.chatmode .chatmessages{overflow-y:auto;overscroll-behavior:contain}
