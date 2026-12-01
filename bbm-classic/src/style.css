@@ -436,4 +436,10 @@
 .about-info span{color:var(--muted,#8495a0)}.about-info b{text-align:right}
 .about-description{line-height:1.6;color:var(--muted,#8495a0);padding:8px 4px}.about-panel>small{display:block;margin-top:24px;color:var(--muted,#8495a0)}
 
-.about-update-hint{margin:14px 0;padding:12px;border-radius:12px;background:#eaf5fa;color:#176b88;font-size:13px;line-height:1.5;font-weight:600}.theme-dark .about-update-hint{background:#203945;color:#8cdbf1}
+
+/* About: interactive update checker */
+.about-update-button{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;margin:14px 0 8px;padding:13px 16px;border:0;border-radius:12px;background:#087e9f;color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.about-update-button:disabled{opacity:.72;cursor:wait}
+.about-update-button svg{width:18px;height:18px}
+.about-update-status{margin:8px 0 12px;padding:11px 12px;border-radius:10px;background:#eaf5fa;color:#176b88;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.theme-dark .about-update-status{background:#203945;color:#a9e3f4}
