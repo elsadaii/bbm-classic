@@ -166,3 +166,40 @@
 .side-drawer .drawer-menu>button.drawer-logout,.side-drawer .drawer-menu>button.drawer-logout svg{background:#151a20!important;color:#ef8997!important}
 .side-drawer .drawer-cover small{color:#c7d9e7!important}
 .side-drawer .drawer-avatar{background:#16212b!important;color:#69d1f1!important}
+
+/* Explicit app theme selector overrides browser automatic darkening */
+.theme-settings{padding:16px;margin-bottom:16px}
+.theme-category{padding-bottom:16px}
+.theme-category-title h3{margin:0 0 5px;font-size:17px}
+.theme-category-title p{margin:0 0 14px;font-size:13px;color:var(--theme-muted,#8899a5)}
+.theme-options{display:flex;gap:12px}
+.theme-option{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:9px;padding:12px;border:1px solid #d6e0e6;border-radius:12px;background:#fff;color:#304552}
+.theme-option.selected{border:2px solid #1685b0;padding:11px;box-shadow:0 0 0 2px #1685b01a}
+.theme-option>svg{position:absolute;top:10px;right:10px;color:#1685b0}
+.theme-preview{width:100%;height:70px;border-radius:8px;border:1px solid #d0dbe1;overflow:hidden;display:flex;flex-direction:column;padding:7px;gap:5px}
+.theme-preview span{display:block;height:13px;border-radius:4px}
+.theme-preview i{display:block;width:75%;height:10px;border-radius:4px}
+.theme-preview i:last-child{width:50%}
+.theme-preview-light{background:#fff}
+.theme-preview-light span{background:#1686a6}
+.theme-preview-light i{background:#e5edf2}
+.theme-preview-dark{background:#151a20;border-color:#3c4853}
+.theme-preview-dark span{background:#073b66}
+.theme-preview-dark i{background:#303b46}
+.theme-dark,.theme-dark body{background:#11161b;color:#e6edf3}
+.theme-dark .settingspanel,.theme-dark .settings-card{background:#11161b;color:#e6edf3}
+.theme-dark .settings-card,.theme-dark .theme-option{background:#171b20;border-color:#3b4651;color:#e4edf3}
+.theme-dark .theme-category-title p,.theme-dark .settings-user small{color:#a5b6c2}
+.theme-dark .theme-option.selected{border-color:#37b7e5}
+.theme-dark .side-drawer,.theme-dark .side-drawer .drawer-menu,.theme-dark .side-drawer .drawer-menu>button{background:#151a20!important;color:#dce5ec!important}
+.theme-dark .side-drawer .drawer-cover{background:#0b3760!important}
+.theme-dark .shell:not(.chatmode)>main,.theme-dark .chatlist-screen,.theme-dark .newchat-screen,.theme-dark .chat-row{background:#11161b!important;color:#e6edf3!important}
+.theme-dark .chat-row{border-bottom-color:#303943!important}
+.theme-dark .chat-row-top b{color:#e5edf4!important}
+.theme-dark .chat-row .chat-preview{color:#a8bac7!important}
+.theme-dark .chat-row .chat-preview.unread-preview{color:#e7f0f7!important}
+.theme-light .side-drawer,.theme-light .side-drawer .drawer-menu,.theme-light .side-drawer .drawer-menu>button{background:#fff!important;color:#344d5b!important}
+.theme-light .side-drawer .drawer-cover{background:linear-gradient(135deg,#168ca8,#07567d)!important;color:#fff!important}
+.theme-light .shell:not(.chatmode)>main,.theme-light .chatlist-screen,.theme-light .newchat-screen,.theme-light .chat-row{background:#fff!important;color:#263b49!important}
+.theme-light .chat-row-top b{color:#293e4b!important}
+.theme-light .chat-row .chat-preview{color:#778892!important}
