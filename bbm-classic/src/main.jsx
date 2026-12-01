@@ -22,7 +22,9 @@ function App(){
  const [theme,setTheme]=useState(()=>localStorage.getItem('bbm-theme')||'light');
  useEffect(()=>{localStorage.setItem('bbm-theme',theme)},[theme]);
  const [checkingUpdate,setCheckingUpdate]=useState(false),[updateStatus,setUpdateStatus]=useState('');
- useEffect(()=>{if(!updateStatus)return;const timer=setTimeout(()=>setUpdateStatus(''),5000);return()=>clearTimeout(timer)},[updateStatus]);
+ const updateStatusTimer=useRef(null);
+ function showUpdateStatus(text){setUpdateStatus(text);if(updateStatusTimer.current)clearTimeout(updateStatusTimer.current);if(text)updateStatusTimer.current=setTimeout(()=>{showUpdateStatus('');updateStatusTimer.current=null;},5000);}
+ useEffect(()=>()=>{if(updateStatusTimer.current)clearTimeout(updateStatusTimer.current)},[]);
  const [notificationSettings,setNotificationSettings]=useState(()=>{try{const saved=JSON.parse(localStorage.getItem('bbm-notification-settings')||'{}');return {enabled:saved.enabled===true,vibration:saved.vibration!==false,sound:['classic','digital','bell','silent'].includes(saved.sound)?saved.sound:'classic'}}catch{return {enabled:false,vibration:true,sound:'classic'}}});
  const notificationSettingsRef=useRef(notificationSettings);
  useEffect(()=>{notificationSettingsRef.current=notificationSettings;localStorage.setItem('bbm-notification-settings',JSON.stringify(notificationSettings))},[notificationSettings]);
@@ -113,7 +115,7 @@ useEffect(()=>{if(!chatFriend||!session)return;let active=true;const fid=chatFri
  async function logout(){setBusy(true);const {error}=await supabase.auth.signOut();if(error)setMsg(err(error));setBusy(false)}
  async function checkForUpdates(){
   if(checkingUpdate)return;
-  setCheckingUpdate(true);setUpdateStatus('');setUpdateStatus('Memeriksa pembaruan terbaru…');
+  setCheckingUpdate(true);showUpdateStatus('');showUpdateStatus('Memeriksa pembaruan terbaru…');
   try{
    if(!navigator.onLine)throw new Error('Tidak ada koneksi internet. Periksa koneksi lalu coba lagi.');
    const response=await fetch('https://api.github.com/repos/elsadaii/bbm-classic/releases/latest',{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
@@ -127,21 +129,21 @@ useEffect(()=>{if(!chatFriend||!session)return;let active=true;const fid=chatFri
    let newer=false;
    for(let i=0;i<Math.max(a.length,b.length);i++){const x=a[i]||0,y=b[i]||0;if(y>x){newer=true;break}if(y<x)break;}
    if(!latest||!/^\d+\.\d+\.\d+$/.test(latest))throw new Error('Format versi pembaruan tidak valid.');
-   if(!newer){setUpdateStatus('Aplikasi sudah menggunakan versi terbaru ('+current+').');return;}
+   if(!newer){showUpdateStatus('Aplikasi sudah menggunakan versi terbaru ('+current+').');return;}
    const apk=(release.assets||[]).find(asset=>String(asset.name||'').toLowerCase().endsWith('.apk'));
    if(!apk?.browser_download_url)throw new Error('File APK pembaruan belum tersedia.');
    if(Capacitor.isNativePlatform()){
     const result=await AppUpdater.downloadAndInstall({url:apk.browser_download_url});
     if(result?.status==='permission_required'){
-     setUpdateStatus('Aktifkan izin “Instal aplikasi tidak dikenal” untuk BBM Classic, lalu tekan Cek update kembali.');
+     showUpdateStatus('Aktifkan izin “Instal aplikasi tidak dikenal” untuk BBM Classic, lalu tekan Cek update kembali.');
     }else{
-     setUpdateStatus('Pembaruan versi '+latest+' sedang diunduh. Pemasang Android akan terbuka otomatis setelah unduhan selesai.');
+     showUpdateStatus('Pembaruan versi '+latest+' sedang diunduh. Pemasang Android akan terbuka otomatis setelah unduhan selesai.');
     }
    }else{
     window.open(apk.browser_download_url,'_blank','noopener,noreferrer');
-    setUpdateStatus('Versi '+latest+' tersedia. File APK dibuka untuk diunduh.');
+    showUpdateStatus('Versi '+latest+' tersedia. File APK dibuka untuk diunduh.');
    }
-  }catch(e){setUpdateStatus(err(e));}
+  }catch(e){showUpdateStatus(err(e));}
   finally{setCheckingUpdate(false);}
  }
  async function searchPin(e){e.preventDefault();setMsg('');setResult(null);const v=cleanPin(pin);if(v.length!==8){setMsg('PIN harus terdiri dari 8 karakter.');return}setWorking('search');try{const {data,error}=await supabase.rpc('bbm_find_user_by_pin',{p_pin:v});if(error)throw error;const match=Array.isArray(data)?data[0]:data;setResult(match||{notFound:true})}catch(e){setMsg(err(e))}finally{setWorking('')}}
