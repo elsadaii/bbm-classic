@@ -57,7 +57,7 @@ jobs:
                   for i in range(count):
                       t = i / rate
                       envelope = min(1.0, i / 500, (count - i) / 900)
-                      value = int(10000 * envelope * math.sin(2 * math.pi * frequency * t))
+                      value = int(26000 * envelope * math.sin(2 * math.pi * frequency * t))
                       samples.append(struct.pack("<h", value))
                   samples.extend([b"\x00\x00"] * int(rate * 0.035))
               with wave.open(str(root / filename), "wb") as wav:
