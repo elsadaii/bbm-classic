@@ -24,3 +24,10 @@
 .shell.chatmode .chatcomposer{flex:0 0 auto;display:flex;align-items:center;padding:10px;background:#fff}
 .shell.chatmode .chatcomposer input{flex:1;width:0;min-width:0;height:46px}
 .shell.chatmode .chatcomposer button{flex:0 0 46px;height:46px;width:46px}
+
+/* Final viewport sizing for chat view */
+.shell.chatmode{height:100dvh;min-height:100dvh;overflow:hidden}
+.shell.chatmode main{height:100dvh;min-height:0;flex:1;overflow:hidden;padding:0!important}
+.shell.chatmode .chatpanel{height:100%;min-height:0;max-height:none;flex:1;overflow:hidden}
+.shell.chatmode .chatmessages{min-height:0;flex:1;max-height:none;overflow-y:auto}
+.shell.chatmode .chatcomposer{width:100%;box-sizing:border-box}
