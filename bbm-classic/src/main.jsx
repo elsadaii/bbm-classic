@@ -22,6 +22,7 @@ function App(){
  const [theme,setTheme]=useState(()=>localStorage.getItem('bbm-theme')||'light');
  useEffect(()=>{localStorage.setItem('bbm-theme',theme)},[theme]);
  const [checkingUpdate,setCheckingUpdate]=useState(false),[updateStatus,setUpdateStatus]=useState('');
+ useEffect(()=>{if(!updateStatus)return;const timer=setTimeout(()=>setUpdateStatus(''),5000);return()=>clearTimeout(timer)},[updateStatus]);
  const [notificationSettings,setNotificationSettings]=useState(()=>{try{const saved=JSON.parse(localStorage.getItem('bbm-notification-settings')||'{}');return {enabled:saved.enabled===true,vibration:saved.vibration!==false,sound:['classic','digital','bell','silent'].includes(saved.sound)?saved.sound:'classic'}}catch{return {enabled:false,vibration:true,sound:'classic'}}});
  const notificationSettingsRef=useRef(notificationSettings);
  useEffect(()=>{notificationSettingsRef.current=notificationSettings;localStorage.setItem('bbm-notification-settings',JSON.stringify(notificationSettings))},[notificationSettings]);
@@ -112,7 +113,7 @@ useEffect(()=>{if(!chatFriend||!session)return;let active=true;const fid=chatFri
  async function logout(){setBusy(true);const {error}=await supabase.auth.signOut();if(error)setMsg(err(error));setBusy(false)}
  async function checkForUpdates(){
   if(checkingUpdate)return;
-  setCheckingUpdate(true);setUpdateStatus('Memeriksa pembaruan terbaru…');
+  setCheckingUpdate(true);setUpdateStatus('');setUpdateStatus('Memeriksa pembaruan terbaru…');
   try{
    if(!navigator.onLine)throw new Error('Tidak ada koneksi internet. Periksa koneksi lalu coba lagi.');
    const response=await fetch('https://api.github.com/repos/elsadaii/bbm-classic/releases/latest',{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
