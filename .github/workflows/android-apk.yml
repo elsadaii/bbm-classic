@@ -1,0 +1,86 @@
+name: Build BBM Classic Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'bbm-classic/**'
+      - '.github/workflows/android-apk.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build-android:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies and build web assets
+        working-directory: bbm-classic
+        run: |
+          npm install --no-audit --no-fund
+          CAPACITOR_BUILD=true npm run build
+          npx cap add android
+
+      - name: Create BBM notification sounds
+        working-directory: bbm-classic
+        run: |
+          mkdir -p android/app/src/main/res/raw
+          python3 - <<'PY'
+          import math, struct, wave
+          from pathlib import Path
+          root = Path("android/app/src/main/res/raw")
+          rate = 44100
+          patterns = {
+              "bbm_classic.wav": [(660, 0.12), (880, 0.18)],
+              "bbm_digital.wav": [(880, 0.09), (1175, 0.09), (880, 0.16)],
+              "bbm_bell.wav": [(740, 0.13), (988, 0.13), (1175, 0.22)],
+          }
+          for filename, notes in patterns.items():
+              samples = []
+              for frequency, duration in notes:
+                  count = int(rate * duration)
+                  for i in range(count):
+                      t = i / rate
+                      envelope = min(1.0, i / 500, (count - i) / 900)
+                      value = int(10000 * envelope * math.sin(2 * math.pi * frequency * t))
+                      samples.append(struct.pack("<h", value))
+                  samples.extend([b"\x00\x00"] * int(rate * 0.035))
+              with wave.open(str(root / filename), "wb") as wav:
+                  wav.setnchannels(1)
+                  wav.setsampwidth(2)
+                  wav.setframerate(rate)
+                  wav.writeframes(b"".join(samples))
+          PY
+
+      - name: Sync Capacitor Android project
+        working-directory: bbm-classic
+        run: npx cap sync android
+
+      - name: Build debug APK
+        working-directory: bbm-classic/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: BBM-Classic-debug-APK
+          path: bbm-classic/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
