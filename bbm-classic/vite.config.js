@@ -4,5 +4,5 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
-  base: '/bbm-classic/',
+  base: process.env.CAPACITOR_BUILD === 'true' ? './' : '/bbm-classic/',
 });
