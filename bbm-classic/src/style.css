@@ -424,3 +424,6 @@
  background:#fff!important;
  color:#263b49!important;
 }
+
+/* Pull to refresh feedback for Updates */
+.pull-refresh-indicator{display:flex;align-items:center;justify-content:center;overflow:hidden;transition:height .12s ease;color:var(--theme-muted,#778892);font-size:13px;text-align:center;touch-action:pan-y}
