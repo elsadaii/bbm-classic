@@ -125,3 +125,9 @@
 .profilepanel{padding:22px 4px}
 @media(min-width:700px){.chat-row{padding-left:22px;padding-right:22px}.chat-row:hover{background:#f7fbfd}}
 @media(max-width:560px){.shell:not(.chatmode)>header.classic-toolbar{padding:0 8px}.classic-toolbar .toolbar-left,.classic-toolbar .toolbar-actions{gap:7px}.classic-toolbar .toolbar-left strong{font-size:19px}.chat-row{padding:11px 13px;min-height:73px}.chat-row .avatar{width:50px;height:50px;min-width:50px;flex-basis:50px}.fab-new-chat{right:22px;bottom:24px}}
+
+/* New Chat contact picker: existing friends only, no PIN search form */
+.newchat-screen{min-height:calc(100dvh - 58px);background:#fff;padding:0 0 24px}
+.newchat-screen .listheading{padding:20px 16px 10px;margin:0}
+.newchat-screen .chat-row{min-height:70px}
+.contact-presence{flex:0 0 auto;font-size:12px;color:#27965c}
