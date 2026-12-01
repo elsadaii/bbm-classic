@@ -9,7 +9,8 @@ import './style.css';
 const APP_VERSION=appInfo.version;
 const AppUpdater=registerPlugin('AppUpdater');
 const supabase=createClient('https://gttpibyjxjnapbypiztn.supabase.co','sb_publishable__tTK1UBaGO8Lz1AL9X9v2g_XgDyPnvD');
-const initials=n=>String(n||'BB').trim().slice(0,2).toUpperCase();\nconst parseStatus=v=>{const m=String(v||'').match(/^\\[\\[BBMIMG:(.*?)\\]\\]\\n?([\\s\\S]*)$/);return m?{image:m[1],text:m[2]}:{image:'',text:String(v||'')};};\n
+const initials=n=>String(n||'BB').trim().slice(0,2).toUpperCase();
+const parseStatus=v=>{const m=String(v||'').match(/^\[\[BBMIMG:(.*?)\]\]\n?([\s\S]*)$/);return m?{image:m[1],text:m[2]}:{image:'',text:String(v||'')};};
 const cleanPin=v=>v.toUpperCase().replace(/[^A-F0-9]/g,'').slice(0,8);
 const err=e=>e?.message||String(e||'Terjadi kesalahan');
 function App(){
