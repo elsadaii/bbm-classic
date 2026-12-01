@@ -51,3 +51,9 @@
 .bbm-status svg{width:11px;height:11px;stroke:#fff}
 
 .listtime{flex:0 0 auto;font-size:11px;color:#91a2ad;align-self:flex-start;padding-top:3px}.contactbutton .person small{font-size:13px;color:#718795;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* BBM unread conversation marker */
+.contactbutton .chat-preview{display:block;font-weight:400;color:#718795;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.contactbutton .chat-preview.unread-preview{font-weight:800;color:#263d4b}
+.contactbutton.has-unread .person>b{font-weight:800;color:#223a4a}
+.unread-dot{display:inline-block;flex:0 0 9px;width:9px;height:9px;border-radius:50%;background:#f4c542;box-shadow:0 0 0 2px #fff2c6;margin-left:2px;align-self:center}
