@@ -203,3 +203,22 @@
 .theme-light .shell:not(.chatmode)>main,.theme-light .chatlist-screen,.theme-light .newchat-screen,.theme-light .chat-row{background:#fff!important;color:#263b49!important}
 .theme-light .chat-row-top b{color:#293e4b!important}
 .theme-light .chat-row .chat-preview{color:#778892!important}
+
+/* Final light/dark-specific corrections */
+.theme-light .side-drawer,
+.theme-light .side-drawer .drawer-menu,
+.theme-light .side-drawer .drawer-menu>button{background:#fff!important;color:#344d5b!important;color-scheme:light!important}
+.theme-light .side-drawer .drawer-menu>button.drawer-logout{background:#fff!important;color:#b5464a!important}
+.theme-light .side-drawer .drawer-menu>button.drawer-logout svg{background:transparent!important;color:#b5464a!important}
+.theme-light .side-drawer .drawer-menu>button svg{background:transparent!important}
+.theme-light .side-drawer *{color-scheme:light!important}
+.theme-dark .side-drawer,
+.theme-dark .side-drawer .drawer-menu,
+.theme-dark .side-drawer .drawer-menu>button{background:#151a20!important;color:#dce5ec!important;color-scheme:dark!important}
+.theme-dark .side-drawer .drawer-menu>button.drawer-logout{background:#151a20!important;color:#ef8997!important}
+.theme-dark .side-drawer .drawer-menu>button.drawer-logout svg{background:transparent!important;color:#ef8997!important}
+.theme-dark .side-drawer *{color-scheme:dark!important}
+/* Remove unwanted horizontal rule under conversation rows */
+.chat-row{border-bottom:0!important;box-shadow:none!important}
+.chat-list{border:0!important}
+.chatlist-screen{border:0!important}
