@@ -41,3 +41,11 @@
 /* BBM-style delivered/read markers and presence */
 .ticks{display:inline-flex;align-items:center;justify-content:center;margin-left:5px;font-size:11px;font-weight:800;letter-spacing:.2px;min-width:13px;color:#68b9e8}
 .chathead small{display:block;margin-top:3px;color:#168b57;font-size:12px}
+
+/* Original BBM-like status tiles: sent, delivered and read */
+.bubble small{display:flex;align-items:center;justify-content:flex-end;gap:5px;text-align:right;opacity:.72}
+.bbm-status{width:15px;height:15px;min-width:15px;display:inline-flex;align-items:center;justify-content:center;border-radius:3px;color:#fff;font-family:Arial,Helvetica,sans-serif;font-size:10px;line-height:1;font-weight:800;letter-spacing:-.3px;opacity:1;vertical-align:middle}
+.bbm-status.sent{background:#89939c}
+.bbm-status.delivered{background:#168bd0}
+.bbm-status.read{background:#269d59}
+.bbm-status svg{width:11px;height:11px;stroke:#fff}
