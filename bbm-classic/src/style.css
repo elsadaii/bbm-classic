@@ -527,3 +527,14 @@
 .theme-dark .my-status-item{border-top-color:#303b44}
 
 .updates-error .empty{max-width:520px;margin:24px auto;padding:20px;border:1px solid #e3e9ee;border-radius:14px;overflow-wrap:anywhere}.updates-error .empty p{font-size:12px;color:#a34b4b}.theme-dark .updates-error .empty{border-color:#39444e}
+
+
+/* Compact add-status row */
+.add-status-row{gap:11px;padding:5px 3px 12px}
+.add-status-avatar{width:56px;height:56px;min-width:56px}
+.add-status-avatar>svg{width:42px;height:42px}
+.add-status-plus{right:-3px;bottom:-2px;width:25px;height:25px;border-width:2px}
+.add-status-plus svg{width:18px;height:18px}
+.add-status-copy{gap:3px}
+.add-status-copy b{font-size:16px}
+.add-status-copy small{font-size:12px}
