@@ -88,14 +88,19 @@ function App(){
    const AudioContextClass=window.AudioContext||window.webkitAudioContext;
    if(!AudioContextClass)return;
    const context=new AudioContextClass();
-   const patterns={classic:[659,880],digital:[880,1174,880],bell:[740,988,1174]};
-   (patterns[kind]||patterns.classic).forEach((frequency,index)=>{
-    const start=context.currentTime+index*.17,osc=context.createOscillator(),gain=context.createGain();
-    osc.type=kind==='bell'?'sine':'triangle';osc.frequency.setValueAtTime(frequency,start);
-    gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(.11,start+.018);gain.gain.exponentialRampToValueAtTime(.0001,start+.14);
-    osc.connect(gain);gain.connect(context.destination);osc.start(start);osc.stop(start+.15);
+   if(context.state==='suspended')context.resume();
+   const patterns={classic:[{f:784,t:0,d:.19},{f:1175,t:.23,d:.3}],digital:[{f:880,t:0,d:.09},{f:1175,t:.12,d:.09},{f:880,t:.25,d:.18}],bell:[{f:740,t:0,d:.13},{f:988,t:.17,d:.13},{f:1175,t:.34,d:.22}]};
+   (patterns[kind]||patterns.classic).forEach(({f,t,d})=>{
+    const start=context.currentTime+t;
+    [[1,.72],[2,.18],[3,.07]].forEach(([harmonic,level])=>{
+     const osc=context.createOscillator(),gain=context.createGain();
+     osc.type='sine';osc.frequency.setValueAtTime(f*harmonic,start);
+     gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(.42*level,start+.012);
+     gain.gain.exponentialRampToValueAtTime(.0001,start+d);
+     osc.connect(gain);gain.connect(context.destination);osc.start(start);osc.stop(start+d+.02);
+    });
    });
-   setTimeout(()=>context.close().catch(()=>{}),900);
+   setTimeout(()=>context.close().catch(()=>{}),1200);
   }catch(e){console.warn('BBM preview sound:',e)}
  }
  async function sendIncomingNotification(row){
