@@ -538,3 +538,11 @@
 .add-status-copy{gap:3px}
 .add-status-copy b{font-size:16px}
 .add-status-copy small{font-size:12px}
+
+/* BBM Ping control and message */
+.chatcomposer .ping-button{flex:0 0 42px;width:42px;height:42px;border:1px solid #b8d9ec;border-radius:50%;display:grid;place-items:center;padding:0;background:#e9f6ff;color:#1682bd}
+.chatcomposer .ping-button:active{transform:scale(.94);background:#d6edfc}
+.bubble.ping-bubble{background:#e8f5ff;color:#1475ad;border:1px solid #c6e5f7;font-weight:600}
+.bubble.ping-bubble>div{display:flex;align-items:center;gap:7px}
+.theme-dark .chatcomposer .ping-button{background:#17384a;border-color:#28566d;color:#8bd7fa}
+.theme-dark .bubble.ping-bubble{background:#12374b;color:#9bdcff;border-color:#24536a}
