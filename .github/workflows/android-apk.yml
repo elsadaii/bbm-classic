@@ -46,20 +46,30 @@ jobs:
           root = Path("android/app/src/main/res/raw")
           rate = 44100
           patterns = {
-              "bbm_classic.wav": [(660, 0.12), (880, 0.18)],
-              "bbm_digital.wav": [(880, 0.09), (1175, 0.09), (880, 0.16)],
-              "bbm_bell.wav": [(740, 0.13), (988, 0.13), (1175, 0.22)],
+              # A fresh, BBM-style two-chime motif (not a copied recording).
+              "bbm_classic.wav": [(784, 0.19, 0.00), (1175, 0.30, 0.23)],
+              "bbm_digital.wav": [(880, 0.09, 0.00), (1175, 0.09, 0.12), (880, 0.18, 0.25)],
+              "bbm_bell.wav": [(740, 0.13, 0.00), (988, 0.13, 0.17), (1175, 0.22, 0.34)],
           }
           for filename, notes in patterns.items():
               samples = []
-              for frequency, duration in notes:
+              for frequency, duration, offset in notes:
                   count = int(rate * duration)
+                  if offset:
+                      samples.extend([b"\x00\x00"] * int(rate * offset))
                   for i in range(count):
                       t = i / rate
-                      envelope = min(1.0, i / 500, (count - i) / 900)
-                      value = int(26000 * envelope * math.sin(2 * math.pi * frequency * t))
-                      samples.append(struct.pack("<h", value))
-                  samples.extend([b"\x00\x00"] * int(rate * 0.035))
+                      attack = min(1.0, i / 220)
+                      release = min(1.0, (count - i) / 1400)
+                      envelope = attack * release
+                      # Bright bell-like harmonics, normalized below clipping.
+                      value = int(30000 * envelope * (
+                          0.72 * math.sin(2 * math.pi * frequency * t) +
+                          0.18 * math.sin(2 * math.pi * frequency * 2 * t) +
+                          0.07 * math.sin(2 * math.pi * frequency * 3 * t)
+                      ))
+                      samples.append(struct.pack("<h", max(-32767, min(32767, value))))
+                  samples.extend([b"\x00\x00"] * int(rate * 0.025))
               with wave.open(str(root / filename), "wb") as wav:
                   wav.setnchannels(1)
                   wav.setsampwidth(2)
