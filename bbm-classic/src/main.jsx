@@ -73,7 +73,7 @@ function App(){
  }
  async function getNotificationChannel(prefs){
   const soundFiles={classic:'bbm_classic.wav',digital:'bbm_digital.wav',bell:'bbm_bell.wav'};
-  const channelId='bbm_messages_'+prefs.sound+'_'+(prefs.vibration?'vibrate':'quiet');
+  const channelId='bbm_messages_v2_'+prefs.sound+'_'+(prefs.vibration?'vibrate':'quiet');
   const listed=await LocalNotifications.listChannels();
   if(!listed.channels.some(c=>c.id===channelId)){
    const channel={id:channelId,name:'Pesan BBM · '+({classic:'Klasik',digital:'Digital',bell:'Lonceng',silent:'Senyap'}[prefs.sound]||'Klasik'),description:'Notifikasi pesan masuk BBM Classic',importance:4,vibration:!!prefs.vibration};
