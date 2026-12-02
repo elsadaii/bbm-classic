@@ -525,3 +525,5 @@
 .theme-dark .my-status-section{background:#171d23;border-color:#39444e}
 .theme-dark .my-status-heading{color:#e5edf3}
 .theme-dark .my-status-item{border-top-color:#303b44}
+
+.updates-error .empty{max-width:520px;margin:24px auto;padding:20px;border:1px solid #e3e9ee;border-radius:14px;overflow-wrap:anywhere}.updates-error .empty p{font-size:12px;color:#a34b4b}.theme-dark .updates-error .empty{border-color:#39444e}
