@@ -478,3 +478,7 @@
 .theme-dark .update-compose-card textarea::placeholder{color:#93a5b2}
 .chat-row .list-bbm-status{margin-right:6px;vertical-align:-2px;width:14px;height:14px;min-width:14px}
 .chat-row .list-bbm-status svg{width:10px;height:10px}
+
+.status-delete{display:inline-flex;align-items:center;justify-content:center;margin-top:8px;padding:7px 12px;border:1px solid #d65b5b;border-radius:8px;background:transparent;color:#c44747;font-size:12px;font-weight:700}
+.status-expiry{display:block;margin-top:5px;color:#84939d;font-size:11px}
+.theme-dark .status-delete{border-color:#d87878;color:#ff9999}
