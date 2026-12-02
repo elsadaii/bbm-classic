@@ -546,3 +546,28 @@
 .bubble.ping-bubble>div{display:flex;align-items:center;gap:7px}
 .theme-dark .chatcomposer .ping-button{background:#17384a;border-color:#28566d;color:#8bd7fa}
 .theme-dark .bubble.ping-bubble{background:#12374b;color:#9bdcff;border-color:#24536a}
+
+
+/* Long-press actions for conversation rows */
+.chat-row{touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.chat-row-name{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden}
+.chat-row-name b{min-width:0}
+.chat-row-name svg{flex:0 0 auto;color:#1687d9;fill:#1687d922}
+.chat-action-backdrop{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;padding:14px;background:#10202c66}
+.chat-action-sheet{width:min(100%,520px);padding:12px;border-radius:20px 20px 14px 14px;background:#fff;box-shadow:0 14px 48px #0003;display:flex;flex-direction:column;gap:5px;animation:chatSheetIn .16s ease-out}
+.chat-action-heading{display:flex;align-items:center;gap:12px;padding:10px 8px 14px;border-bottom:1px solid #e7edf2;margin-bottom:4px}
+.chat-action-heading>div:last-child{display:flex;flex-direction:column;gap:4px;min-width:0}
+.chat-action-heading b{font-size:15px;color:#263d4c}
+.chat-action-heading small{font-size:12px;color:#8a9ba7}
+.chat-action-item,.chat-action-cancel{display:flex;align-items:center;gap:13px;width:100%;min-height:48px;padding:12px;border:0;border-radius:11px;background:transparent;color:#344c5c;text-align:left;font-weight:600}
+.chat-action-item:active,.chat-action-cancel:active{background:#edf5fa}
+.chat-action-item.is-danger{color:#cf4750}
+.chat-action-cancel{justify-content:center;margin-top:3px;background:#f2f6f9;color:#6a7e8c}
+@keyframes chatSheetIn{from{transform:translateY(14px);opacity:.5}to{transform:translateY(0);opacity:1}}
+.theme-dark .chat-action-sheet{background:#1b242d}
+.theme-dark .chat-action-heading{border-bottom-color:#35414a}
+.theme-dark .chat-action-heading b,.theme-dark .chat-action-item{color:#e5edf4}
+.theme-dark .chat-action-heading small{color:#9fb0bc}
+.theme-dark .chat-action-item.is-danger{color:#ff7a82}
+.theme-dark .chat-action-item:active,.theme-dark .chat-action-cancel{background:#2a3742}
+.theme-dark .chat-action-cancel{color:#c4d0d8}
