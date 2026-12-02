@@ -106,12 +106,27 @@ jobs:
           cat > "$PACKAGE_PATH/MainActivity.java" <<'JAVA'
           package com.elsadaii.bbmclassic;
           import android.os.Bundle;
+          import android.app.NotificationChannel;
+          import android.app.NotificationManager;
+          import android.content.Context;
+          import android.os.Build;
           import com.getcapacitor.BridgeActivity;
           public class MainActivity extends BridgeActivity {
               @Override
               public void onCreate(Bundle savedInstanceState) {
                   registerPlugin(AppUpdaterPlugin.class);
+                  registerPlugin(PingVibrationPlugin.class);
                   super.onCreate(savedInstanceState);
+                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                      NotificationManager manager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+                      if (manager != null) {
+                          NotificationChannel ping = new NotificationChannel("bbm_ping_v3", "Ping BBM", NotificationManager.IMPORTANCE_HIGH);
+                          ping.setDescription("Getaran khusus saat teman mengirim Ping");
+                          ping.enableVibration(true);
+                          ping.setVibrationPattern(new long[]{0, 260, 100, 260, 100, 520});
+                          manager.createNotificationChannel(ping);
+                      }
+                  }
               }
           }
           JAVA
@@ -224,6 +239,47 @@ jobs:
               }
           }
           JAVA
+          cat > "$PACKAGE_PATH/PingVibrationPlugin.java" <<'JAVA'
+          package com.elsadaii.bbmclassic;
+          import android.content.Context;
+          import android.os.Build;
+          import android.os.VibrationEffect;
+          import android.os.Vibrator;
+          import android.os.VibratorManager;
+          import com.getcapacitor.Plugin;
+          import com.getcapacitor.PluginCall;
+          import com.getcapacitor.PluginMethod;
+          import com.getcapacitor.annotation.CapacitorPlugin;
+
+          @CapacitorPlugin(name = "PingVibration")
+          public class PingVibrationPlugin extends Plugin {
+              @PluginMethod
+              public void vibrate(PluginCall call) {
+                  try {
+                      Vibrator vibrator;
+                      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                          VibratorManager manager = (VibratorManager) getContext().getSystemService(Context.VIBRATOR_MANAGER_SERVICE);
+                          vibrator = manager != null ? manager.getDefaultVibrator() : null;
+                      } else {
+                          vibrator = (Vibrator) getContext().getSystemService(Context.VIBRATOR_SERVICE);
+                      }
+                      if (vibrator == null || !vibrator.hasVibrator()) {
+                          call.reject("Perangkat tidak mendukung getaran");
+                          return;
+                      }
+                      long[] pattern = new long[]{0, 260, 100, 260, 100, 520};
+                      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                          vibrator.vibrate(VibrationEffect.createWaveform(pattern, -1));
+                      } else {
+                          vibrator.vibrate(pattern, -1);
+                      }
+                      call.resolve();
+                  } catch (Exception error) {
+                      call.reject("Getaran Ping gagal", error);
+                  }
+              }
+          }
+          JAVA
           cat > android/app/src/main/res/xml/bbm_file_paths.xml <<'XML'
           <?xml version="1.0" encoding="utf-8"?>
           <paths xmlns:android="http://schemas.android.com/apk/res/android">
@@ -236,6 +292,8 @@ jobs:
           manifest = Path("android/app/src/main/AndroidManifest.xml")
           content = manifest.read_text()
           permission = '<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />'
+          if '<uses-permission android:name="android.permission.VIBRATE" />' not in content:
+              content = content.replace("<application", '<uses-permission android:name="android.permission.VIBRATE" />\\n    <application', 1)
           if permission not in content:
               content = content.replace("<application", permission + "\n    <application", 1)
           provider = """<provider
