@@ -46,11 +46,11 @@ jobs:
               needle = "dependencies {"
               if needle not in text:
                   raise SystemExit("Could not locate Android root Gradle dependencies block")
-              text = text.replace(needle, needle + "\\n        classpath 'com.google.gms:google-services:4.4.2'", 1)
+              text = text.replace(needle, needle + "\n        classpath 'com.google.gms:google-services:4.4.2'", 1)
               root.write_text(text)
           app_text = app.read_text()
           if "com.google.gms.google-services" not in app_text:
-              app.write_text(app_text.rstrip() + "\\n\\napply plugin: 'com.google.gms.google-services'\\n")
+              app.write_text(app_text.rstrip() + "\n\napply plugin: 'com.google.gms.google-services'\n")
           PY
 
       - name: Create BBM notification sounds
