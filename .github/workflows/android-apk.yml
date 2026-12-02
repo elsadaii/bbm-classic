@@ -35,6 +35,23 @@ jobs:
           npm install --no-audit --no-fund
           CAPACITOR_BUILD=true npm run build
           npx cap add android
+          cp google-services.json android/app/google-services.json
+          python3 - <<'PY'
+          from pathlib import Path
+          root = Path("android/build.gradle")
+          app = Path("android/app/build.gradle")
+          text = root.read_text()
+          marker = "classpath 'com.google.gms:google-services:"
+          if marker not in text:
+              needle = "dependencies {"
+              if needle not in text:
+                  raise SystemExit("Could not locate Android root Gradle dependencies block")
+              text = text.replace(needle, needle + "\\n        classpath 'com.google.gms:google-services:4.4.2'", 1)
+              root.write_text(text)
+          app_text = app.read_text()
+          if "com.google.gms.google-services" not in app_text:
+              app.write_text(app_text.rstrip() + "\\n\\napply plugin: 'com.google.gms.google-services'\\n")
+          PY
 
       - name: Create BBM notification sounds
         working-directory: bbm-classic
