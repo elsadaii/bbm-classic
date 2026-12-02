@@ -482,3 +482,8 @@
 .status-delete{display:inline-flex;align-items:center;justify-content:center;margin-top:8px;padding:7px 12px;border:1px solid #d65b5b;border-radius:8px;background:transparent;color:#c44747;font-size:12px;font-weight:700}
 .status-expiry{display:block;margin-top:5px;color:#84939d;font-size:11px}
 .theme-dark .status-delete{border-color:#d87878;color:#ff9999}
+
+.profile-avatar-delete{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;margin:8px 0 14px;padding:9px 13px;border:1px solid #d65b5b;border-radius:9px;background:transparent;color:#c44747;font-size:13px;font-weight:700}
+.profile-avatar-delete:disabled{opacity:.55;cursor:not-allowed}
+.privacy-settings .notify-footnote{margin:10px 0 0}
+.theme-dark .profile-avatar-delete{border-color:#d87878;color:#ff9999}
