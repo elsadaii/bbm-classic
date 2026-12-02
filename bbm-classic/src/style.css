@@ -487,3 +487,41 @@
 .profile-avatar-delete:disabled{opacity:.55;cursor:not-allowed}
 .privacy-settings .notify-footnote{margin:10px 0 0}
 .theme-dark .profile-avatar-delete{border-color:#d87878;color:#ff9999}
+
+
+/* Updates tab — compact BBM-style status header and friend feed */
+.updates-screen{padding-top:18px}
+.updates-section-title{margin:8px 2px 20px}
+.updates-section-title h2{margin:0;font-size:21px;line-height:1.25;font-weight:750;color:#263f50}
+.add-status-row{width:100%;display:flex;align-items:center;gap:16px;text-align:left;padding:8px 4px 18px;border:0;border-bottom:1px solid #e7edf1;background:transparent;color:inherit;cursor:pointer}
+.add-status-avatar{position:relative;width:76px;height:76px;min-width:76px;border-radius:50%;display:grid;place-items:center;background:#e0f1f0;color:#249d9c}
+.add-status-avatar>img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.add-status-avatar>svg{width:55px;height:55px;fill:#9edbd6;stroke:#9edbd6}
+.add-status-plus{position:absolute;right:-4px;bottom:-1px;width:34px;height:34px;border:3px solid #fff;border-radius:50%;display:grid;place-items:center;background:#24d366;color:#082e19}
+.add-status-copy{display:flex;flex-direction:column;gap:6px;min-width:0}
+.add-status-copy b{font-size:19px;line-height:1.2;color:#263f50}
+.add-status-copy small{font-size:15px;line-height:1.35;color:#87939b}
+.status-composer-wrap{margin-top:14px}
+.update-compose-card{margin:0 0 14px}
+.status-composer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.status-composer-head h3{margin:0;font-size:16px}
+.status-composer-head>button{width:34px;height:34px;border:0;border-radius:50%;display:grid;place-items:center;background:#eef2f5;color:#566875}
+.my-status-section{margin:8px 0 18px;padding:13px;border:1px solid #e2eaf0;border-radius:12px;background:#fff}
+.my-status-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;color:#293e4b}
+.my-status-heading span,.my-status-item small{font-size:11px;color:#8798a2}
+.my-status-item{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #edf1f4}
+.my-status-item-body{flex:1;min-width:0}
+.my-status-item-body p{margin:0 0 5px;font-size:13px;overflow-wrap:anywhere}
+.my-status-item-body img{display:block;width:100%;max-height:110px;object-fit:cover;border-radius:8px;margin-bottom:7px}
+.my-status-item .status-delete{margin:0;white-space:nowrap}
+.updates-friends-title{margin-top:22px;margin-bottom:10px}
+.updates-empty{margin-top:10px}
+.theme-dark .updates-section-title h2,.theme-dark .add-status-copy b{color:#f2f5f7}
+.theme-dark .add-status-row{border-bottom-color:#303b44}
+.theme-dark .add-status-avatar{background:#073b37;color:#9de4dc}
+.theme-dark .add-status-plus{border-color:#11161b;color:#082e19}
+.theme-dark .add-status-copy small{color:#8f9ba4}
+.theme-dark .status-composer-head>button{background:#29343d;color:#d7e3ea}
+.theme-dark .my-status-section{background:#171d23;border-color:#39444e}
+.theme-dark .my-status-heading{color:#e5edf3}
+.theme-dark .my-status-item{border-top-color:#303b44}
