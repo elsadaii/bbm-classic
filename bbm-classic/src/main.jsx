@@ -5,7 +5,7 @@ import {Capacitor,registerPlugin} from '@capacitor/core';
 import {App as NativeApp} from '@capacitor/app';
 import appInfo from '../package.json';
 import {LocalNotifications} from '@capacitor/local-notifications';
-import {Users,Clock3,UserPlus,Search,Check,X,LogOut,RefreshCw,MessageCircle,ArrowLeft,Send,Menu,MoreVertical,UserCircle,Settings,MessageSquarePlus,Bell,Vibrate,Volume2,Camera} from 'lucide-react';
+import {Users,Clock3,UserPlus,Search,Check,X,Plus,LogOut,RefreshCw,MessageCircle,ArrowLeft,Send,Menu,MoreVertical,UserCircle,Settings,MessageSquarePlus,Bell,Vibrate,Volume2,Camera} from 'lucide-react';
 import './style.css';
 const APP_VERSION=appInfo.version;
 const AppUpdater=registerPlugin('AppUpdater');
