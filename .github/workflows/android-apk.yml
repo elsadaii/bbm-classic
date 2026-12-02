@@ -120,7 +120,7 @@ jobs:
                   if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                       NotificationManager manager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
                       if (manager != null) {
-                          NotificationChannel ping = new NotificationChannel("bbm_ping_v3", "Ping BBM", NotificationManager.IMPORTANCE_HIGH);
+                          NotificationChannel ping = new NotificationChannel("bbm_ping_v4", "Ping BBM", NotificationManager.IMPORTANCE_HIGH);
                           ping.setDescription("Getaran khusus saat teman mengirim Ping");
                           ping.enableVibration(true);
                           ping.setVibrationPattern(new long[]{0, 260, 100, 260, 100, 520});
