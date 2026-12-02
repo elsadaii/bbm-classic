@@ -35,7 +35,6 @@ jobs:
           npm install --no-audit --no-fund
           CAPACITOR_BUILD=true npm run build
           npx cap add android
-          cp google-services.json android/app/google-services.json
 
       - name: Create BBM notification sounds
         working-directory: bbm-classic
