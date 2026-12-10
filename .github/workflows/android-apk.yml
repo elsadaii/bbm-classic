@@ -67,6 +67,7 @@ jobs:
               "bbm_classic.wav": [(784, 0.19, 0.00), (1175, 0.30, 0.23)],
               "bbm_digital.wav": [(880, 0.09, 0.00), (1175, 0.09, 0.12), (880, 0.18, 0.25)],
               "bbm_bell.wav": [(740, 0.13, 0.00), (988, 0.13, 0.17), (1175, 0.22, 0.34)],
+              "bbm_ping.wav": [(1047, 0.10, 0.00), (1397, 0.12, 0.13), (1760, 0.22, 0.30)],
           }
           for filename, notes in patterns.items():
               samples = []
@@ -109,6 +110,8 @@ jobs:
           import android.app.NotificationChannel;
           import android.app.NotificationManager;
           import android.content.Context;
+          import android.media.AudioAttributes;
+          import android.net.Uri;
           import android.os.Build;
           import com.getcapacitor.BridgeActivity;
           public class MainActivity extends BridgeActivity {
@@ -120,10 +123,12 @@ jobs:
                   if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                       NotificationManager manager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
                       if (manager != null) {
-                          NotificationChannel ping = new NotificationChannel("bbm_ping_v4", "Ping BBM", NotificationManager.IMPORTANCE_HIGH);
-                          ping.setDescription("Getaran khusus saat teman mengirim Ping");
+                          NotificationChannel ping = new NotificationChannel("bbm_ping_v5", "Ping BBM", NotificationManager.IMPORTANCE_HIGH);
+                          ping.setDescription("Nada dan getaran khusus saat teman mengirim Ping");
                           ping.enableVibration(true);
                           ping.setVibrationPattern(new long[]{0, 260, 100, 260, 100, 520});
+                          ping.setSound(Uri.parse("android.resource://" + getPackageName() + "/" + R.raw.bbm_ping),
+                              new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
                           manager.createNotificationChannel(ping);
                       }
                   }
